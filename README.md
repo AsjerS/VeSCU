@@ -33,13 +33,16 @@ The program requires [.NET Desktop Runtime 11](https://dotnet.microsoft.com/down
 ## Configuration
 
 ```toml
+ConfigVersion_DoNotModify = 2
+
 [Hotkey]
-# the final hotkey results in: Ctrl+Alt+PrintScreen
-Key = "PrintScreen" # uses https://learn.microsoft.com/dotnet/api/system.windows.forms.keys
+# uses https://learn.microsoft.com/dotnet/api/system.windows.forms.keys
+Key = "PrintScreen"
 Ctrl = true
 Alt = true
 Shift = false
 Win = false
+# the final hotkey results in: Ctrl+Alt+PrintScreen
 
 [Saving]
 # directory to which screenshots should be saved
@@ -47,21 +50,24 @@ Win = false
 Directory = "%USERPROFILE%\\Pictures\\Screenshots"
 # base filename of the screenshots
 Filename = "Screenshot_{yyyy}-{MM}-{dd}_{HH}-{mm}-{ss}"
-# the extension to append to screenshot files
-Extension = ".jxl"
-# for Directory and Filename, stuff in curly braces {} can get translated to the current time/date
+# stuff in curly braces {} can get translated to the current time/date,
+# for both Directory and Filename
 
 [Encoder]
 # the path to the program used to encode the final image
 # values that can be auto downloaded are:
 # 'avifenc.exe', 'cjpeg.exe', 'cjxl.exe', 'cwebp.exe', 'oxipng.exe'
 # but any path to any program that supports stdin can work too
-Path = "cjxl.exe"
-# the arguments passed to the encoder, with {Output} being translated to the final screenshot location
-Arguments = "-d 1 - {Output}"
+Path = "cwebp.exe"
+# the arguments passed to the encoder,
+# with {Output} being translated to the final screenshot location
+Arguments = "-q 90 -m 6 -o {Output} -- -"
 # the format in which pixels should be delivered to the encoder through stdin
 # valid values are: 'Ppm', 'Png'
-InputFormat = "Ppm"
+# note: this is only an internal format, and will not be saved to disk
+InputFormat = "Png"
+# the extension to append to screenshot files
+Extension = ".webp"
 ```
 
 ## How it works
