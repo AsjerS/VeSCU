@@ -21,6 +21,12 @@ winget install AsjerS.VeSCU
 
 The program requires [.NET Desktop Runtime 11](https://dotnet.microsoft.com/download/dotnet/11.0) to run.
 
+## Screenshots
+
+| Tray icon menu | Encoder configuration screen |
+| --- | --- |
+| <img src="assets/screenshot-tray.webp" alt="Screenshot of the tray icon menu" /> | <img src="assets/screenshot-encoder.webp" alt="Screenshot of the encoder selection menu" /> |
+
 ## Features
 
 - Captures your screen, converts the pixels to a format encoders can understand with custom built functions, and hands it to an encoder of your choice.
