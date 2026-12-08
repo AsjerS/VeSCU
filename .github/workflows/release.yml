@@ -180,6 +180,43 @@ jobs:
       run: |
         gh repo sync AsjerS/winget-pkgs --source microsoft/winget-pkgs --force -b master
 
+    - name: Clean Up Old Branches
+      continue-on-error: true
+      shell: pwsh
+      env:
+        GH_TOKEN: ${{ secrets.WINGET_TOKEN }}
+      run: |
+        $Branches = & gh @(
+            "api"
+            "repos/AsjerS/winget-pkgs/branches?per_page=100"
+            "--paginate"
+            "--jq"
+            ".[].name"
+        )
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+        foreach ($Branch in $Branches) {
+            if ($Branch -eq 'master') { continue }
+
+            $Head = [Uri]::EscapeDataString("AsjerS:$Branch")
+            $OpenPRs = & gh @(
+                "api"
+                "repos/microsoft/winget-pkgs/pulls?state=open&head=$Head"
+                "--jq"
+                "length"
+            )
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+            if ([int]$OpenPRs -eq 0) {
+                Write-Host "Deleting old branch: $Branch"
+                & gh @(
+                    "api"
+                    "-X", "DELETE"
+                    "repos/AsjerS/winget-pkgs/git/refs/heads/$Branch"
+                )
+            }
+        }
+
     - name: Submit to WinGet Repository
       shell: pwsh
       env:
