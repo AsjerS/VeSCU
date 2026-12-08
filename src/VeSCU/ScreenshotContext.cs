@@ -114,6 +114,10 @@ internal sealed class ScreenshotContext : ApplicationContext
                 );
             }
 
+            // copy to clipboard
+            if (_config.Saving.CopyToClipboard)
+                bitmap.CopyToClipboard();
+
             // define output path
             string outputPath = AppPaths.ResolveSavingPath(_config.Saving, _config.Encoder.Extension);
             Directory.CreateDirectory(Path.GetDirectoryName(outputPath)!);

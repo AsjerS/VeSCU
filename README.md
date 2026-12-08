@@ -56,6 +56,8 @@ Win = false
 Directory = "%USERPROFILE%\\Pictures\\Screenshots"
 # base filename of the screenshots
 Filename = "Screenshot_{yyyy}-{MM}-{dd}_{HH}-{mm}-{ss}"
+# whether to also copy captured screenshots to the clipboard
+CopyToClipboard = false
 # stuff in curly braces {} can get translated to the current time/date,
 # for both Directory and Filename
 

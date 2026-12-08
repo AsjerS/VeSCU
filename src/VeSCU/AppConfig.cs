@@ -15,7 +15,8 @@ internal sealed partial class AppConfig
 
     public sealed record SavingSection(
         string Directory = "%USERPROFILE%\\Pictures\\Screenshots",
-        string Filename = "Screenshot_{yyyy}-{MM}-{dd}_{HH}-{mm}-{ss}"
+        string Filename = "Screenshot_{yyyy}-{MM}-{dd}_{HH}-{mm}-{ss}",
+        bool CopyToClipboard = false
     );
 
     public enum InputFormat
