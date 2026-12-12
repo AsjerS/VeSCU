@@ -116,7 +116,16 @@ internal sealed class ScreenshotContext : ApplicationContext
 
             // copy to clipboard
             if (_config.Saving.CopyToClipboard)
-                bitmap.CopyToClipboard();
+            {
+                try
+                {
+                    bitmap.CopyToClipboard();
+                }
+                catch (Exception ex)
+                {
+                    _ = Task.Run(() => AppDialogs<AppInfo>.Error(ex));
+                }
+            }
 
             // define output path
             string outputPath = AppPaths.ResolveSavingPath(_config.Saving, _config.Encoder.Extension);
