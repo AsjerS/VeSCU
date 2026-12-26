@@ -56,8 +56,8 @@ ConfigVersion_DoNotModify = 2
 
 [Hotkey]
 # uses https://learn.microsoft.com/dotnet/api/system.windows.forms.keys
-# e.g. "F12", "Insert", "E", "VolumeDown", "D2" ('2' key), "S"
-Key = "PrintScreen"
+# e.g. 'F12', 'Insert', 'E', 'VolumeDown', 'D2' ("2" key), 'S'
+Key = 'PrintScreen'
 Ctrl = true
 Alt = true
 Shift = false
@@ -67,9 +67,9 @@ Win = false
 [Saving]
 # directory to which screenshots should be saved
 # this default means C:\Users\YourName\Pictures\Screenshots
-Directory = "%USERPROFILE%\\Pictures\\Screenshots"
+Directory = '%USERPROFILE%\Pictures\Screenshots'
 # base filename of the screenshots
-Filename = "Screenshot_{yyyy}-{MM}-{dd}_{HH}-{mm}-{ss}"
+Filename = 'Screenshot_{yyyy}-{MM}-{dd}_{HH}-{mm}-{ss}'
 # whether to also copy captured screenshots to the clipboard
 CopyToClipboard = false
 # stuff in curly braces {} can get translated to the current time/date,
@@ -78,18 +78,18 @@ CopyToClipboard = false
 [Encoder] # can be configured with the Encoder Configurator screen
 # the path to the program used to encode the final image
 # values that can be auto downloaded are:
-# 'avifenc.exe', 'cjpeg.exe', 'cjxl.exe', 'cwebp.exe', 'oxipng.exe'
+# "avifenc.exe", "cjpeg.exe", "cjxl.exe", "cwebp.exe", "oxipng.exe"
 # but any path to any program that supports stdin can work too
-Path = "cwebp.exe"
+Path = 'cwebp.exe'
 # the arguments passed to the encoder,
 # with {Output} being translated to the final screenshot location
-Arguments = "-q 90 -m 6 -o {Output} -- -"
+Arguments = '-q 90 -m 6 -o {Output} -- -'
 # the format in which pixels should be delivered to the encoder through stdin
-# valid values are: 'Ppm', 'Png'
+# valid values are: "Ppm", "Png"
 # note: this is only an internal format, and will not be saved to disk
-InputFormat = "Png"
+InputFormat = 'Png'
 # the extension to append to screenshot files
-Extension = ".webp"
+Extension = '.webp'
 ```
 
 Here's another example, the config I personally use:
@@ -98,7 +98,7 @@ Here's another example, the config I personally use:
 ConfigVersion_DoNotModify = 2
 
 [Hotkey]
-Key = "F2"
+Key = 'F2'
 Ctrl = true
 Alt = false
 Shift = false
@@ -108,18 +108,18 @@ Win = false
 
 [Saving]
 # everything sorted per year and month
-Directory = "%USERPROFILE%\\Pictures\\VeSCU\\{yyyy}\\{MM}"
+Directory = '%USERPROFILE%\Pictures\VeSCU\{yyyy}\{MM}'
 # and a bit of a shorter file name
-Filename = "{dd}T{HH}-{mm}-{ss}"
+Filename = '{dd}T{HH}-{mm}-{ss}'
 # so my screenshots get saved like C:\Users\asjer\Pictures\VeSCU\2026\12\11T17-36-45.jxl
 CopyToClipboard = true
 
 [Encoder]
 # this just came from the Encoder Configurator screen
-Path = "cjxl.exe"
-Arguments = "-d 0 - {Output}"
-InputFormat = "Ppm"
-Extension = ".jxl"
+Path = 'cjxl.exe'
+Arguments = '-d 0 - {Output}'
+InputFormat = 'Ppm'
+Extension = '.jxl'
 ```
 
 ## How it works
